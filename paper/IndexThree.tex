@@ -1,0 +1,1554 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Locally irregular two-colorings of triangle-free snarks of bipartite index three},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Triangle-free snarks of bipartite index three}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\irr}{\chi'_{\mathrm{irr}}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+% Leave both fields empty for anonymous review.
+\newcommand*{\AuthorNames}{}
+\newcommand*{\AffiliationAndEmail}{}
+\newcommand{\pubdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Locally irregular two-colorings of triangle-free\\[4pt]
+snarks of bipartite index three\par}
+\ifx\AuthorNames\empty\else
+\medskip{\large\AuthorNames\par}
+{\small\AffiliationAndEmail\par}
+\fi
+\end{center}
+\begin{abstract}
+A locally irregular edge-coloring assigns colors to the edges of a
+graph so that adjacent vertices in each color class have different
+degrees in that class. We prove that every triangle-free snark
+that can be made bipartite by deleting three edges admits such a
+coloring with two colors. This proves the case of minimum possible
+bipartite index in a conjecture of Botler and Lomenha. We allow
+arbitrary two-edge cuts. A reduction records the two terminal
+colors separately when a bipartite side of a cut is suppressed.
+A maximum cut then leaves twelve incidences between a matching
+and a bipartite graph. We handle a connected bipartite remainder
+by independent representatives and local changes of degree parity.
+For disconnected remainders we combine parity constraints with
+restrictions on proper three-edge-colorings. The finite case
+analysis is certified by explicit binary assignments.
+\end{abstract}
+\begingroup\small
+\noindent\textit{Keywords.} Locally irregular edge-coloring, snark,
+bipartite index, maximum cut.\\
+\textit{Mathematics Subject Classification (2020).} 05C15, 05C70.
+\endgroup
+
+\section{Introduction}
+A graph is \emph{locally irregular} if adjacent vertices have
+different degrees. An edge-coloring is locally irregular if each
+color induces a locally irregular subgraph. Write $\irr(G)$ for
+the least number of colors in such a coloring, when one exists.
+Our graphs are finite, simple and connected unless otherwise stated.
+
+For a cubic graph, a two-coloring can be described by a subset
+of edges. Label its edges by $1$ and the other edges by $0$, and
+let $d(v)$ count the ones at $v$. Since the number of incident zeros at $v$
+is $3-d(v)$, both color classes are locally irregular precisely when
+\begin{equation}\label{goal}
+                     d(u)\ne d(v) \qquad(uv\in E(G)).
+\end{equation}
+Equivalently, we seek a spanning subgraph whose degrees distinguish
+the endpoints of every edge of $G$. This is also the two-weight
+problem on regular graphs~\cite[Proposition~2.1]{MS}. A single
+color never suffices for a cubic graph.
+
+We call a proper three-edge-coloring of a cubic graph a \emph{Tait
+coloring}. Following Botler and Lomenha~\cite{BL}, we call a
+bridgeless cubic graph with no Tait coloring a \emph{snark}.
+This definition allows nontrivial two- and three-edge cuts.
+Lu\v{z}ar et al.~\cite[Theorem~5.2]{LMRSSS} constructed an infinite
+family of cubic graphs of girth four requiring three colors.
+Botler and Lomenha observed that this family contains no snark.
+They proved that two colors suffice for the flower and Goldberg
+snarks, a family of Loupekine snarks and two families of Blanu\v{s}a
+snarks, and proposed the same conclusion for every triangle-free
+snark~\cite[Theorems~2--6 and Conjecture~2]{BL}.
+
+The \emph{bipartite index} $b(G)$ is the minimum number of edges
+whose deletion makes $G$ bipartite. It equals the number of uncut
+edges in a maximum cut. Indeed, deleting the uncut edges of any
+cut suffices, and a bipartition after deletion gives a cut in
+which only deleted edges can be uncut. Karab\'a\v{s} et al.\ proved that a bridgeless cubic graph of bipartite index at most
+two admits a Tait coloring~\cite[Theorem~4.4 of the preprint]{KMNS}.
+We include a proof in Section~\ref{disjoint}. The Petersen graph and the Isaacs flower
+snarks attain the resulting lower bound of three for snarks.
+We settle the conjecture at this bound.
+
+\begin{thm}\label{main}
+Every triangle-free snark $G$ of bipartite index three has
+$\irr(G)=2$.
+\end{thm}
+
+\hd{Scope.}
+The theorem includes graphs of unbounded order outside the five
+families in~\cite{BL}. For instance, represent the Petersen graph
+as the disjointness graph of the two-element subsets of a five-element
+set. The four pairs containing a fixed element form one side of
+a cut with three uncut edges. Delete a crossing edge $xy$ and
+a rung $uv$ of the prism formed by joining corresponding vertices
+of two copies of $C_{10+28t}$, where $t\ge0$ is an integer.
+Join $x$ to $u$ and $y$ to $v$.
+The new graph is cubic and triangle-free. Each old cycle using
+a deleted edge can be rerouted through the other graph, so no
+bridge is created. Orient the prism bipartition so both new
+edges cross the cut. In any Tait coloring the two new edges
+would have the same color, since each color class is a perfect
+matching and the Petersen side has even order. Restoring $xy$
+would then give a Tait coloring of the Petersen graph. Thus the
+graph is a snark and its index is three. Its order $30+56t$ has
+none of the forms $4j$, $8j$, $7j+1$ or $8j+10$ occurring in the
+five families.
+
+\hd{Outline of the proof.}
+A two-edge cut suggests completing either side by adding an edge.
+This can create a triangle or a parallel edge. Moreover, the
+degrees at the new edge need to allow the deleted part to be
+restored. Section~\ref{reduce} suppresses only bipartite sides and
+permits distinct incidence bits at the ends of the resulting
+marked edges. Two-edge cuts with nonbipartite sides remain.
+The local property that survives is that every nonempty set
+inducing a bipartite graph has boundary at least three.
+
+A maximum cut gives a matching of three uncut edges, all on
+one side. Removing its endpoints leaves a bipartite graph with
+twelve edges to the matching. Sections~\ref{balanced}--\ref{nine}
+treat disconnected remainders. For a connected remainder, a
+rank condition in Section~\ref{coord} suffices. When it fails,
+Sections~\ref{middle} and~\ref{deficient} coordinate changes of
+degree parity across the surviving cuts. Section~\ref{last}
+eliminates the last exceptional configuration by changing the cut.
+Section~\ref{disjoint} treats the variant with disconnected
+input graphs. All finite computations needed for the proof are
+specified in Section~\ref{files}.
+
+\hd{Parity completion.}
+Throughout the paper, on a graph or piece with edges labeled by
+bits we count the incident ones, including any links already
+assigned outside. All parity sums are in $\FF$. In a nonempty
+connected piece with external bits given, prescribed degree
+parities can be realized if and only if their sum equals the sum
+of the external bits. Count internal edges twice for necessity.
+For sufficiency, put zero on internal edges outside a spanning
+tree and solve up the tree from the leaves to a root. The sum
+condition takes care of the root. Opposite target parities
+guarantee the comparison in \eqref{goal} along every edge joining
+the two classes. We write $\delta(U)$ for the edge boundary of
+a vertex set $U$, and use vertex sets and induced subgraphs
+interchangeably.
+
+\section{Suppression with two prescribed end bits}\label{reduce}
+A marked edge $xy$ can be assigned an incidence bit $c$ at $x$
+and a possibly different incidence bit $e$ at $y$. These bits
+count towards $d(x),d(y)$, respectively. Unmarked edges have
+one bit and must satisfy \eqref{goal}. A marked edge is acceptable
+when its record $(c,e\,;\,d(x),d(y))$ is in the following list
+or is obtained by reversing ends or complementing all bits
+(which replaces degrees $i$ by $3-i$):
+\begin{align}
+ &(0,0\,;\,i,j),\quad i,j\in\{0,1,2\},\quad
+                       i\ne j\ \text{or}\ i=j=2,\label{equal}\\
+ &(0,1\,;\,0,j),\quad j\in\{1,2,3\}.\label{unequal}
+\end{align}
+This gives 24 distinct ordered records. There are seven for each
+constant bit. For $(c,e)=(0,1)$ we may have $i=0$ or $j=3$,
+giving $3+3-1=5$ choices, and likewise for $(1,0)$ by reversal.
+In particular an ordinary valid edge always works at a mark.
+A mark stands for a piece to be restored. Its incidence bits
+specify the bits of the two future links. The comparisons on
+those links will be made with the two ends of the piece. Any
+parallel edge has its own comparison or record.
+
+\begin{lemma}\label{transfer}
+Let $st$ be an edge of a simple 3-edge-connected cubic bipartite
+graph $H$. Replace a marked edge $xy$ by $H-st$ and links
+$xs,yt$. For every acceptable record, the two links can be given
+the indicated bits and the edges inside $H-st$ can be labeled
+to satisfy all comparisons there and on both links.
+\end{lemma}
+\begin{proof}
+Write $R,L$ for the classes of $H$, of common size $m$, with
+$s\in R$, $t\in L$. Put $i=d(x),j=d(y)$. It suffices to treat \eqref{equal}--\eqref{unequal}, since we
+can exchange the two ends and complementing every bit replaces
+each degree $h$ by $3-h$, preserving all comparisons.
+
+We will use a fact about deleting a closed neighborhood in $H$.
+The remaining graph has boundary six, so it is connected or
+has two pieces with boundary three each. In the latter case each
+piece meets each of the three neighbors of the center by one
+edge. This follows since adding an outside vertex incident with
+two of the three edges would give boundary at most two. In
+a nonsingleton piece the three ends inside are likewise distinct.
+
+\hd{Equal bits, both zero.}
+If $m$ is even, arrange $j\ne1$. Prescribe even degrees on $R$
+and odd on $L$. Then $d(t)=1$. Give both internal edges of $s$
+a common bit making $d(s)\ne i$. Complete on $H-s$, which is
+connected since $H$ has no bridge and is cubic.
+
+Let $m$ be odd. Arrange $i\ne0$, taking $j=0$ if possible.
+Let $a,b$ be the other neighbors of $s$ in $H$. Give $s$ degree
+zero and $a,b$ degree two, with ones on their four remaining
+edges. Give both internal edges of $t$ the same bit $\lambda$
+with $2\lambda\ne j$. On $H-N_H[s]$ use odd degrees on $R$
+and even degrees on $L$. The total sum condition holds as
+$m-1$ is even. If the remainder is connected, this suffices.
+Otherwise, with pieces $P_1,P_2$, the two numbers $|P_i\cap R|$
+have the same parity. Each piece has incoming sum $2+\lambda$.
+Choose $\lambda$ to match that parity whenever $2\lambda\ne j$.
+
+If it is not allowed, $j\in\{0,2\}$. Suppose first that $P_1$ is
+nonsingleton, relabeling if necessary. Let $w$ be the neighbor
+of $t$ in $P_1$. Its other neighbors $u,v$ lie in $P_1$. Start
+again with even targets on $R$ and odd on $L$, changing just $w$
+to odd. Give all incident edges of $w$ bit one and all other
+edges of $u,v,t$ bit zero. Give $s$ degree zero. Now $d(t)=1$
+and $i\ne0$, so both exterior comparisons hold. The center $w$
+has degree three with neighbors of degree one. The target sum is
+even since $m+1$ is even.
+
+To complete, $P_2$ and $a,b$ stay connected. The remainder of $P_1$
+after removing $w,u,v$ has six boundary edges, including one to
+each of $a,b$ from distinct vertices other than $w$. If it splits,
+each part has boundary three and must meet $a$ or $b$, since it
+cannot send all three edges to just $u,v$. Thus
+$H-(\{s\}\cup N_H[w])$ is connected. If both pieces were singletons,
+then $H=K_{3,3}$ and the disallowed choice was $\lambda=1$, so
+$j=2$. Give all three edges at one of the two $R$-vertices other
+than $s$ bit one and all other edges zero. This gives $d(s)=0$,
+$d(t)=1$ and satisfies every internal comparison.
+
+\hd{Unequal bits, zero at $s$ and one at $t$.}
+Here $i=0$. If $m$ is odd and $j\ne2$, prescribe odd on $R$ and
+even on $L$. Then $d(s)=1$ and $d(t)=2$. If $m$ is odd and $j=2$,
+reverse these targets and give $s$ degree two. In the latter case
+complete on $H-s$. In both cases the sum is odd as required.
+
+Suppose $m$ is even and $j\ne3$. Prescribe odd on $R$, even on
+$L$ and change $t$ to odd. Give $t$ degree three. Give its two
+neighbors other than $s$ degree one with zeros on their remaining
+edges. Give $s$ degree one, putting a zero and a one on its two
+internal edges. The target sum is $m+1$ and thus odd. If
+$H-N_H[t]$ is disconnected, the last two edges reach different
+pieces, so exchanging the two bits can achieve both sums.
+
+Finally let $m$ be even and $j=3$. Choose a neighbor $w\ne s$ of
+$t$ in $H$. Prescribe odd on $R$ and even on $L$, changing $w$
+to even. Give $w$ degree zero and give its neighbors degree two
+with ones on their other incidences, including the link at $t$.
+This makes $d(t)=2$ and forces $d(s)=1$ by its target and zero link.
+The sum condition holds since $m-1$ is odd. If $H-N_H[w]$ splits,
+each piece receives two ones from the other neighbors of $w$.
+The piece containing $s$ counts its zero exterior link, the other
+gets a one from $t$. Thus the split only causes difficulty if
+the piece containing $s$ has an odd number of $R$-vertices.
+
+In that case the other piece has an even number of $R$-vertices
+and is nonsingleton. Use instead its neighbor $w'$ of $t$ as
+center. Now $H-N_H[w']$ is connected. Indeed, the piece containing
+$s$, the old center $w$ and its two neighbors other than $t$
+remain connected together. In the other piece we have deleted
+$w'$ and its two internal neighbors. Just as above, the remaining
+six boundary edges include the two links back to the old center's
+other neighbors, and each remaining component meets at least
+one of them. Use the same prescription at $w'$ and complete.
+\end{proof}
+
+\begin{lemma}\label{parallel}
+Suppose a two-terminal piece consists of a direct edge between
+vertices $a,b$ in parallel with a marked edge between them, and
+one outward link at each vertex. It transmits all records
+\eqref{equal}--\eqref{unequal}.
+\end{lemma}
+\begin{proof}
+For equal zero link bits, put zero on the direct edge. Give the
+marked edge incidence bits zero and one, in an order making the
+degrees $0,1$ at $a,b$ avoid the two prescribed outside degrees.
+Such an order always exists for distinct outside degrees or for
+$2,2$. The mark uses \eqref{unequal}. For unequal link bits
+$0,1$ and outside degrees $0,j$, give both parallel edges bit one
+if $j=1,2$ and give one edge bit one and the other zero if $j=3$.
+The internal degrees are respectively $2,3$ or $1,2$, so both
+edges have ordinary valid records.
+\end{proof}
+
+\begin{lemma}\label{core}
+It suffices to color a simple bridgeless cubic graph $G$ without
+a Tait coloring, of bipartite index three, satisfying both
+\begin{enumerate}
+\item every nonempty vertex set inducing a bipartite graph has
+boundary at least three,
+\item every triangle contains a marked edge.
+\end{enumerate}
+The target here is an acceptable assignment of incidence bits.
+\end{lemma}
+\begin{proof}
+Begin with the graph in Theorem~\ref{main}, with no marks.
+Whenever a two-edge cut has a bipartite side, choose such a side
+$U$ of minimum order. Both sides of a two-edge cut are connected
+and its two incidences on either side are distinct, since the
+graph is bridgeless and cubic. In $U$ the two exposed vertices
+$s,t$ lie in opposite classes by degree counting. Add $st$ to
+complete $U$. This completion is bridgeless since a cycle on
+either side can be projected through the added edge. A two-edge
+cut in the completion gives a smaller bipartite side in the
+original graph. If it avoids $st$, use the part away from $s,t$.
+If it uses $st$, either part has one original internal edge leaving
+and one original external link. Thus the completion is
+3-edge-connected. It is simple since a parallel pair in a
+bridgeless cubic graph on more than two vertices gives a two-edge
+cut, and $U$ cannot consist of two vertices in the simple input.
+
+Suppress $U$ by joining the two outside ends with a marked edge.
+The index is unchanged. The part through $U$ contains an odd
+path between these ends, and its minimum uncut cost for fixed
+sides of the ends is zero if they differ and one if they agree,
+attained by orienting the bipartition of $U$. A Tait coloring of
+the smaller graph would extend, since the cubic bipartite
+completion has a Tait coloring by K\H onig's theorem and its
+colors can be permuted. Bridgelessness again follows by
+projection of cycles. For restoring incidence bits use
+Lemma~\ref{transfer}. Any previously marked edges inside $U$
+or on its two links can be treated as ordinary edges in that
+lemma, as their ordinary records are acceptable.
+
+If the new edge is parallel to an old edge, suppress the two
+vertices of the parallel pair in the same way. Their remaining
+neighbors are distinct, as a common neighbor would create a
+bridge. The two-vertex piece is bipartite with opposite ends
+and has a Tait-colorable completion by a third parallel edge.
+The same arguments preserve the index, bridgelessness and lack
+of a Tait coloring. Its new edge is marked and
+Lemma~\ref{parallel} allows restoration. Repeat until simple.
+A triple of parallel edges would be a whole Tait-colorable
+component, which is impossible. Previously marked edges used as
+ordinary edges keep their admissible records.
+
+Each step decreases order and creates only adjacencies carrying
+a mark. Thus every surviving triangle contains a mark. The
+terminal graph satisfies the first condition by bridgelessness,
+the stopping rule and $b(G)=3$. On restoration the link bits
+are the old incidence bits at the surviving vertices. Thus no
+degree at those vertices changes, and all other outstanding
+records remain acceptable. Restore in reverse order.
+\end{proof}
+
+\section{The twelve exits and local adjustments}\label{cut}
+We now work on the reduced graph of Lemma~\ref{core}. Unless a
+special record is specified explicitly, we use ordinary bits and
+comparisons, even at marks. Marks are irrelevant to cut sizes and
+to Tait colorings.
+
+In any maximum cut, the uncut edges form a matching, since otherwise
+moving a single vertex improves the cut. Write $m_A,m_R$ for their
+numbers on the two sides, with $m_A\ge m_R$. Then
+$3(|A|-|R|)=2(m_A-m_R)$, so $m_A+m_R=3$ implies $m_A=3$ and
+$m_R=0$. The set $R$ is independent and $A$ induces
+a matching $M$ and a set $L$ of isolated vertices. Let $D$ be the
+six endpoints of $M$. Thus
+\[
+ k=|R|=|V(G)|/2-1,\qquad |D|=6,\qquad |L|=k-4.
+\]
+Put $C=G-D$. Call the edges from $R$ to $D$ \emph{exits}. For each
+component $W$ of $C$ use subscripts to denote intersection with $W$.
+It has $t(W)=3(|R_W|-|L_W|)>0$ exits. The total number of exits
+is twelve, so the possible lists are
+\[
+           (12),\ (9,3),\ (6,6),\ (6,3,3),\ (3,3,3,3).
+\]
+Each $R$-vertex with two exits is a leaf of $C$, and one with three
+is a singleton. We allow a leaf or a singleton to meet both ends of
+one matching pair. This happens precisely at a triangle. Label
+the three pairs $01,23,45$ when coordinates are needed.
+
+\hd{Local connectivity.}
+Any nonempty subset of $C$ has boundary at least three by
+Lemma~\ref{core}. The same holds for a subset of $C$ together with
+a single vertex of $D$, since that graph is bipartite.
+Consequently a subset of $C$ with boundary three is connected
+and has no bridge, since each side of a bridge would require
+at least two other boundary edges. Its three inside incidences
+are distinct unless it is a singleton, by removing a vertex with
+two incidences. Its three outside neighbors are always distinct,
+by adding such a vertex. If nonsingleton, deleting any one vertex
+preserves connectivity, by subcubicity.
+For a piece inside $C$, the difference between the numbers of
+boundary edges leaving at $R$ and at $L$ is divisible by three.
+In particular when the boundary size is three all incidences
+are in the same class.
+
+\begin{lemma}\label{roles}
+Assign opposite bits $r_x,r_y$ to the ends of each $xy\in M$.
+If for each component $W$ of $C$ we have
+\begin{equation}\label{row}
+               |R_W|+\sum_{ux\in\delta(W),\ x\in D} r_x=0
+                    \quad\text{in }\FF,
+\end{equation}
+then there is an ordinary valid labeling. The sum of the left sides is $k\bmod2$.
+\end{lemma}
+\begin{proof}
+Give the matching edges bit zero and each exit at $x$ bit $r_x$.
+We call $r_x$ the \emph{role} of $x$. Now $d(x)=2r_x$. Use the completion rule with $R$ odd and $L$ even.
+Each $r_x$ occurs twice in the total sum.
+\end{proof}
+
+\hd{Fixing a terminal.}
+Suppose a vertex with just one external incidence receives bit $c$
+from a neighbor of degree $d$ in ones. For target parity $s$,
+if $d\not\equiv s\pmod2$ we need only the parity. Otherwise the
+following rule is sufficient. Find a bit $t$ such that
+\begin{equation}\label{pin}
+                 c+2t\equiv s\pmod2,\qquad c+2t\ne d .
+\end{equation}
+Fix both internal edges there to $t$, and call that vertex fixed.
+The test fails if there is no choice. With $c=s$ there is always
+exactly one, as the outside edge itself has bit $c$. When several
+vertices are fixed, require agreement on any common edge.
+Deleting completed vertices preserves the sum condition on the
+remaining graph as a whole. Indeed, subtract their parities and
+count edges between them twice. When the remainder is disconnected
+we must check the sum in each component.
+
+\begin{lemma}\label{cuts}
+In a component with $t=6,9,12$ exits, respectively, at most
+$0,1,2$ one-exit vertices are cut vertices. In the last case,
+if there are two such vertices $a,b$, removing both leaves
+three parts, with four, two and four old exits in order, separated
+by $a$ and $b$.
+\end{lemma}
+\begin{proof}
+Deleting such a cut vertex leaves two parts each with one link
+at $L$ to the deleted vertex. The old exit count in each part
+is congruent to one modulo three and at least two, hence at least
+four. For $t=9$ the split is $4+4$, and another one-exit cut vertex in
+either part could not separate off four more exits away from
+the first vertex. For $t=12$ it is $4+7$. A second one-exit cut vertex
+lies in the seven-exit part and cuts off four exits away from the
+first. The middle has two old exits. The two cuts give a chain
+because the separating vertices have degree two in the component.
+Suppose that a third one-exit cut vertex $c$ exists. In either
+end part its deletion could separate off at most three old exits
+away from $a,b$, because one of the four exits is at $c$.
+Thus $c$ lies in the middle. If $a,b$ stay together on deleting
+$c$, the other part has at most one old exit, again too few.
+If they separate, each part contains an end part and its adjacent
+cut vertex, hence at least five old exits. This contradicts the
+required split $4+7$.
+\end{proof}
+
+\hd{Changing one matching endpoint.}
+The following construction will be used when $k$ is odd. Choose
+$xy\in M$, give all edges at $x$ bit one, and give the two exits
+of $y$ bits zero and one in some order. Thus $d(x)=3,d(y)=2$.
+Use the roles of Lemma~\ref{roles} on the two remaining pairs.
+The target is odd on $R$, even on $L$. Both $R$-neighbors of $x$
+must have degree one, so put zero on their other incident edges.
+Compatibility with any second exit there will be checked.
+After these two vertices are completed, every comparison to the
+remaining bipartite graph is between opposite parities. The
+sum condition holds globally, since precisely $R\cup\{x\}$ has
+odd target degree. If two components remain, the only additional
+requirement is the sum in one of them.
+
+\hd{A triangle adjustment.}
+Suppose $x,y$ form a matching pair with common neighbor $w$.
+At least one triangle edge is marked. The following assignments
+give $x,y$ even degrees, $w$ an odd degree, and opposite bits
+at the two ends of one mark. At every incidence not specified
+as a split assignment the bit is ordinary.
+\begin{itemize}
+\item If $xy$ is marked, give it bits $0,1$ at $x,y$, respectively.
+Give $x$ degree zero and put bit one on $yw$ and zero on the
+last exit at $y$. The third incidence at $w$ gets zero. The
+degrees at $x,y,w$ are $0,2,1$.
+\item Otherwise assume $xw$ marked, after interchanging $x,y$.
+Give it bits $0,1$ at $x,w$. Give $x$ degree zero and put ones
+on both exits at $y$ and on the third incidence at $w$. The
+degrees at $x,y,w$ are $0,2,3$.
+\end{itemize}
+Both use \eqref{unequal} and satisfy the two ordinary comparisons
+on the triangle. Give all other matching pairs ordinary opposite
+roles. If $w$ is a singleton its third bit fixes one such role.
+With the original odd targets on $R$ and even on $A$ the sum
+condition on the whole remaining graph holds precisely when $k$
+is odd. Indeed the two incidences at the split mark contribute
+one rather than zero to the degree sum modulo two. All comparisons
+to the remainder are automatic when the third bit is respected.
+
+\section{Components with three or six exits}\label{balanced}
+We first deal with $(6,6),(6,3,3)$ and $(3,3,3,3)$.
+We give local tests which use only a bounded amount of information
+from each component. Number the matching pairs $01,23,45$ as above.
+Each component has ordered slots listing its neighbors in $D$ with
+multiplicity. A common choice of the three matching bits and the
+twelve slot bits determines $d$ at all six vertices of $D$. Check
+the three matching comparisons immediately. The components can
+then be tested independently.
+
+\subsection{Three boundary edges}
+The following test also applies to pieces inside a six-exit
+component. Suppose a connected piece of $C$ has three edges
+leaving, all at one class, and each outside degree and bit is
+known. For a singleton compare its sum with the three outside
+degrees. Otherwise the three terminals are distinct. The class
+meeting the boundary has one more vertex than the other. Record
+the parity $\mu$ of the size of the smaller class. The target parity
+on the boundary class is $\mu$ plus the sum of the incoming bits
+modulo two. Prescribe the opposite on the other class. This gives
+the correct total parity. Use \eqref{pin} wherever necessary,
+permitting at most two fixed terminals. Removing two terminals
+leaves total boundary five, so cannot disconnect the piece.
+It is nonempty since the three terminals are distinct. This proves
+sufficiency. In a three-exit component of $C$ itself the terminals
+are in $R$ and the outside endpoints in $D$ are distinct.
+
+\subsection{Six boundary edges}
+Write $W$ for the component, $p=|R_W|\bmod2$ and
+$|L_W|=|R_W|-2$. A partial matching $P$ on the six slots records
+the $f$ leaves. No pair in $P$ may go to the same vertex of $D$.
+The two ends of a matching edge are permitted.
+Choose the bit on the remaining edge of each leaf, and check the
+two comparisons to $D$. The remaining connected graph $B$ has
+boundary $6-f$, with $6-2f$ incidences at distinct $R$-vertices
+(single slots) and $f$ incidences at $L$-vertices. We distinguish
+the following special situations.
+\begin{itemize}
+\item If $f=3$, use the three-edge test on $B$, with boundary
+class $L$. Either $B$ is a singleton or $\mu=p+1$ in $\FF$.
+\item If $f=2$ and the leaves meet the same $L$-vertex, choose
+its last bit and compare its degree with both leaves. Deleting
+it leaves a three-edge piece with boundary class $R$ and
+$\mu=p+1$. This piece is not a singleton since the two single
+slots are distinct vertices.
+\item If $f=1$ and the $L$-terminal is a cut vertex of $B$, its
+deletion leaves two pieces of total boundary six, hence three
+each. Each gets two single slots and one link from the removed
+vertex. Neither piece is a singleton. Choose the two link bits,
+check the comparison to the leaf, and use the three-edge test
+on each piece. Specify which of the other single slots is grouped
+with the first and the corresponding $\mu$. The second parameter
+is $\mu+p+1$, by counting $L$-vertices.
+\end{itemize}
+
+In all other cases the terminals are distinct and each can be
+deleted singly without disconnecting $B$. For $R$ this follows
+from Lemma~\ref{cuts}, since the leaves deleted first are adjacent
+only to $L$ in $W$. For $L$ the only remaining question is $f=2$,
+where deleting a terminal leaves total boundary five.
+
+\begin{lemma}\label{bad}
+In these remaining cases call a pair of terminals bad if deleting
+both disconnects $B$.
+\begin{enumerate}
+\item A bad pair lies in one bipartition class.
+\item If $f=0$ there is at most one bad pair.
+\item If $f=1$ there is at most one bad pair.
+\item If $f=2$, deleting a bad pair leaves two pieces each with
+one link to each deleted vertex and one old terminal.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Deleting adjacent terminals leaves total boundary $6-f$, with
+$f\ge1$, so the result is connected. For nonadjacent terminals
+$a,b$ this number is $8-f$. In case of disconnection there are
+two components and each has one link to each deleted vertex,
+by the single-vertex deletion property. When $f>0$ at least one
+component has boundary three and its two links must leave in
+the same class. This proves the first and fourth assertions since
+all terminals belong to $R$ for $f=0$.
+
+Suppose $f=0$. Each remaining component has two links from $L$
+and hence its old exit count is two modulo three. There are four
+old exits remaining, giving two in each component. If $c\ne b$
+were also a bad partner of $a$, take the component of $B-a-c$
+away from $b$. It has two old exits and lies, together with $c$,
+in one component of $B-a-b$. This gives at least three old exits
+there, impossible.
+
+Still with $f=0$, suppose $a,b$ and $c,d$ are disjoint bad pairs. If $c,d$ lie in different components of $B-a-b$,
+deleting them from their respective components leaves each
+connected (boundary five). Both links to $a,b$ survive in each,
+so $B-c-d$ is connected. If $c,d$ lie together in a component
+$Q$, the other component connects $a,b$. The boundary of $Q-c-d$
+has size six. If disconnected, its two pieces have boundary three
+each, and each must have a link to $a$ or $b$. Indeed, otherwise
+all three edges would lead to $c,d$, contradicting the distinct
+outside neighbor property. If connected it retains both links.
+Thus again $B-c-d$ is connected.
+
+Finally suppose $f=1$. A bad pair lies in $R$. The boundary-three
+part after its deletion has both links at $L$ and contains the
+unique old $L$-terminal, with no old $R$-terminal. Any two such
+parts are nested. To see this, their intersection contains the
+$L$-terminal and the outside of the union contains the removed
+leaf. If they crossed, the sum of the boundary sizes of their two
+nonempty differences would be at most $3+3-2$, since the leaf
+edge joins their intersection to the exterior. This contradicts
+the boundary lower bound in $C$. Strict nesting is impossible since the
+larger part would include an $R$-terminal at the first edge out of
+the smaller part inside $B$. The unique part determines its two
+deleted neighbors.
+\end{proof}
+
+\subsection{Completing the six-edge test}
+In the ordinary case choose $r$ as the degree parity on $R\cap B$,
+and $1-r$ on $L\cap B$. Require the sum of the incoming bits
+on single slots and leaf links to be
+\[
+                     (p-f)r+(p-2)(1-r)\pmod2.
+\]
+Use \eqref{pin} at each terminal whose outside neighbor has its
+target parity. Allow at most two fixed vertices. For two fixed terminals in opposite classes require the same
+internal bit whether or not they are adjacent. The profile
+does not record adjacency. This stronger test ensures agreement
+if they share an edge. For $f=0,1$ exclude one pair $F$ of single
+slots from simultaneous fixing. If a bad pair exists, take it as
+$F$. Lemma~\ref{bad} then gives connectivity.
+
+For $f=2$ record two more bits $\alpha,\beta$. If deleting both
+$R$-terminals disconnects $B$, let $\alpha$ be the parity of the
+number of $R$-vertices in the piece with the first leaf link.
+Its boundary is entirely at $L$. If deleting both $L$-terminals
+disconnects $B$, let $\beta$ be the parity of the number of
+$L$-vertices in the piece with the first single slot. Its boundary
+is entirely at $R$. When the indicated deletion does not disconnect
+$B$, use any value for that bit. For two fixed vertices with
+internal bits $t_1,t_2$ impose the following additional equality
+in $\FF$ if both are in one class,
+\[
+ \begin{array}{ll}
+ t_1+t_2+\text{first leaf link bit}=\alpha+1-r &\text{for two in } R,\\
+ t_1+t_2+\text{first single slot bit}=\beta+r &\text{for two in } L .
+ \end{array}
+\]
+Each equality gives exactly the needed sum on the distinguished
+piece in case of disconnection, by Lemma~\ref{bad}. The global sum
+then guarantees the other. Thus the completion rule always applies
+on each remaining component. This explains why the two parities
+are useful when a nontrivial three-edge cut is present.
+
+\section{Excluding layouts by Tait colorings}\label{tait}
+In this section we reason about proper three-edge-colorings,
+ignoring marks. We need a necessary test for a graph to be a
+snark. This test is used only on tuples not covered by the local
+assignments.
+
+A three-exit component can realize any permutation of the three
+colors at its exits. Join its three boundary incidences to one
+new vertex to get a cubic bipartite multigraph, apply K\H onig's
+line coloring theorem and permute colors. For a six-exit component
+$W$ join the exits in two triples to two new vertices. This
+likewise gives at least one Tait coloring of $W$ including its
+exit incidences. In every such coloring each color occurs twice
+on the exits. Indeed, its internal edges cover $L_W$ and leave
+exactly two vertices of $R_W$ uncovered. Thus the coloring gives
+a perfect matching of the six slots by equal colors. Let
+$\mathcal A$ denote the nonempty family of realizable matchings,
+among the fifteen possibilities. Any names of the three colors
+on the pairs of a realizable matching are possible.
+
+\begin{lemma}\label{missing}
+For each pair of slots the number of members of $\mathcal A$
+containing it is zero, two or three. Pairs with count zero form
+a matching $Z$ containing all the leaf pairs. Each pair in $Z$
+is carried by a connected part of $W$ having exactly those two
+exits and just one edge to the rest of $W$.
+\end{lemma}
+\begin{proof}
+Given a realized pair of one color, follow a two-color path
+between exit incidences of the other two colors. Such paths
+start and end at $R$-vertices, so the internal part has even
+length, including possibly zero. The two exit colors on a path
+are different. Exchanging the two colors on one path changes
+the pairing of the other four slots while retaining the given
+pair. At most three matchings can contain any fixed pair.
+
+For two slots at a common leaf, the leaf itself gives the stated
+part and the pair is missing. Otherwise let $a,b$ be their distinct
+$R$-vertices. If the bipartite graph $W-\{a,b\}$ has a perfect
+matching, use it together with the two chosen exits for one
+color. What remains inside $W$, counting the other exits as
+dangling edges, consists of even cycles and paths, which take
+two alternating colors. Thus a missing pair forces failure of
+Hall's condition. There exists nonempty $I\subseteq L_W$ with
+\[
+                  |N_W(I)\setminus\{a,b\}|<|I|.
+\]
+But $I\cup N_W(I)$ has boundary $3(|N_W(I)|-|I|)\ge3$.
+It follows that $|N_W(I)|=|I|+1$ and both $a,b$ are in its
+neighborhood. This set of boundary three is connected and
+proper in $W$. It already has the two chosen exits, so its last
+boundary edge must join it to the rest of $W$.
+
+Finally, each such part is one side of a bridge of $W$, with
+two exits against four. For two different bridges, their two-exit
+sides are disjoint or nested, since the union cannot contain all
+six exits. In the nested case the two slots coincide as a pair.
+This proves the matching assertion.
+\end{proof}
+
+\hd{The finite test.}
+Enumerate the nonempty subsets of the fifteen matchings, retaining
+those satisfying the count and matching restrictions of
+Lemma~\ref{missing}. There are 267 families. Contract each component
+of $C$ to one vertex, retaining parallel edges. Reject a layout
+if this graph has a bridge, since the same edge would be a bridge
+of $G$. For each proposed missing pair we can also split off
+that pair of slots as a separate vertex joined by a single edge
+to its old component vertex, using the last assertion of
+Lemma~\ref{missing}. A bridge after this operation excludes the
+proposed pair. So does a common endpoint in $D$ for both slots,
+by the outside-neighbor property for a set of boundary three.
+These tests only need one proposed pair at a time.
+
+In a Tait coloring the components together receive four exits
+of each color, by the counts for three and six exits. Each color
+has six incidences at $D$, so its two remaining incidences are
+the ends of one edge of $M$. Thus, after permuting colors, we
+may give the three edges of $M$ colors $1,2,3$ in order.
+At each of the six endpoints independently order the two other
+colors on the two exit incidences. Among the $2^6$ choices retain
+those giving three distinct colors at each triple and two of
+each color at every six-exit component. If in one such choice
+all six-slot matchings are members of the respective families,
+the colorings combine to a Tait coloring of $G$. Consequently,
+if no choice of families containing the required leaf pairs
+among their missing pairs survives these tests, the tuple is
+impossible in our graph. We use only the necessity of survival.
+
+\section{The finite cover for at most six exits per component}\label{finite}
+\hd{Layouts.}
+Identify layouts under permutations of the matching pairs,
+exchanges of their ends, and permutations of equal-size
+components. Use sorted words for slots. Across a layout each
+endpoint occurs twice, and each triple has distinct entries.
+For $(6,6)$ write $a_i$ for the multiplicity of $i$ on the
+first side. Switch this side together with one endpoint of each
+matching pair. The matching edges become cut and the minimum
+uncut cost over the choices is
+\[
+                 \sum_{j=0}^2(2-|a_{2j}-a_{2j+1}|)\ge3 .
+\]
+Indeed on each pair the two costs are two plus or minus the
+difference in counts. We keep all layouts satisfying these
+conditions, including those where one side receives all four
+exits of one matching pair.
+
+\hd{Profiles.}
+A triple uses $\mu=0,1$, or the symbol 2 for a singleton.
+A six-exit profile gives the leaf pairs $P$ and $p=|R_W|\bmod2$,
+with the following conventions from Section~\ref{balanced}.
+Slots are indexed from zero and pairs are sorted.
+\begin{itemize}
+\item For $f=0,1$ in the ordinary case, list each possible single
+excluded pair of single slots. Use an arbitrary such pair if
+no pair is bad.
+\item For the extra split at $f=1$, list the companion of the
+first single slot and the parameter $\mu$ for its part.
+\item For $f=2$ list each $(\alpha,\beta)$, or a separate symbol
+for a common $L$-neighbor.
+\item For $f=3$ use $p=0,1$ for a nonsingleton remainder and
+$p=2$ to indicate a singleton remainder.
+\end{itemize}
+The tables intentionally include some unrealizable profiles.
+A product in the next table is a Cartesian product of sets of
+profiles, all served by one word of fifteen bits.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Type & Layouts & Tuples & Products & Excluded & Diamond & Switch\\
+\midrule
+$(6,6)$ &6&3\,463\,805&3\,557&4\,177&270&0\\
+$(6,3,3)$ &13&88\,038&2\,287&1\,278&0&15\\
+$(3,3,3,3)$ &9&729&391&35&0&0\\
+\midrule
+Total &28&3\,552\,572&6\,235&5\,490&270&15\\
+\bottomrule
+\end{tabular}
+\caption{Counts for the finite proof. The final three columns
+partition the tuples outside the products.}\label{rect}
+\end{table}
+
+\begin{lemma}\label{cover}
+For the three types of Table~\ref{rect} every maximum cut gives
+an acceptable assignment, with the possible exception of
+$(6,3,3)$ with two singletons having disjoint neighborhoods,
+each meeting all three matching pairs, and with no leaf and even
+$|R_W|$ on the six-exit side.
+\end{lemma}
+
+\begin{proof}[Proof by finite certificates]
+The three files \texttt{cases2.json}, \texttt{cases3.json} and
+\texttt{cases4.json} contain a profile table per component and a
+list of records for each layout. Each record contains a word of
+fifteen bits (matching first, then the slots in layout order)
+and one dictionary per component. Dictionary keys index profiles.
+A value records the choices needed in the local test. For a
+three-exit piece the test is deterministic. In an ordinary six-exit
+test the value consists of $r$ and then the leaf bits, in pair order.
+In a special case the leaf bits come first, followed by any remaining
+bits at the common or separating $L$-vertex, with the link to the
+group containing the first single slot first when there are two.
+
+The program \texttt{verify\_cases.py} enumerates the
+layouts by distributing a multiset with two copies of each endpoint
+and checks their equivalence classes under all permutations preserving
+the matching. It reconstructs all profile sets using subsets of slot
+pairs. For each common word it computes the six degrees, checks the
+matching comparisons and checks every indicated local choice as in
+Section~\ref{balanced}. Since the outside degrees are fixed, the Cartesian product
+of the dictionaries is certified. The verifier removes this product
+from the required tuples using mixed-radix indices. It checks the
+classification of every remaining tuple.
+
+There are $1\,383\,418$ dictionary entries to check across the
+$6\,235$ products. Their union covers $3\,546\,797$ distinct
+tuples, counting overlaps only once. Of the $5\,775$ tuples left,
+$1\,569$ fail the structural tests of Section~\ref{tait} and
+$3\,921$ more force a Tait coloring. For each of the fifteen tuples in the switch
+column, the verifier checks the exception in the statement.
+All other tuples have two copies of $012345$, even $|R|$ on
+each side (counted locally), and a common leaf pair among
+$01,23,45$ in the slot numbering. Thus for some $xy\in M$
+the two $R$-neighbors of $x$ are also the two $R$-neighbors of
+$y$, one leaf on each side. Call them $a,b$. We finish these
+tuples by the following diamond construction.
+
+Put ordinary opposite roles on the other two pairs. Give $a,b$
+degree three, including bit one on their links to $L$. If $xy$
+is marked, give it bit zero at both ends and give the four
+contacts bit one. The degrees at $x,y$ are both two, allowed
+by \eqref{equal}. If $xy$ is not marked, assume $xa$ marked
+by the triangle property and relabeling. Give $xy$ bit zero,
+give $xa$ bit zero at $x$ and one at $a$, and give the other
+three contacts bit one. Now $d(x)=1,d(y)=2$ and the special
+record $(0,1\,;\,1,3)$ is the reversal of the complement of
+$(0,1\,;\,0,2)$. All comparisons hold. After removing $a,b$,
+each side is connected with an odd number of $R$-vertices left.
+It has two ones from the other two matching pairs and one on
+the leaf link. Complete each side with $R$ odd and $L$ even.
+\end{proof}
+
+\section{Nine and three exits}\label{nine}
+Let $W$ have nine exits and $T$ three. For even $k$, satisfy the
+equation for $T$ in Lemma~\ref{roles} by choosing an orientation
+of a pair it meets oddly. The other equation follows. Suppose $k$
+is odd.
+
+First let $T$ be nonsingleton. If it meets each pair once, choose
+one of those three endpoints $x$ whose contact in $W$ is not a
+cut vertex. Such a choice exists by Lemma~\ref{cuts}. If instead
+$T$ meets both ends of a pair, choose $x$ from that pair by the
+same rule. In both cases change $x$ as in Section~\ref{cut}. The contact
+in $T$ is a one-exit vertex. If the contact in $W$ is a leaf,
+give its other exit bit zero. If that exit goes to the mate
+of $x$, use the zero of the mate's two exit bits there. Otherwise
+this fixes a role on one other matching pair. The two components remain connected after deleting the
+two contacts. In the first case at least one of the other pairs
+still has a free orientation and has just one exit into $T$.
+In the second case the mate of $x$ has one exit in each component,
+so we can choose which gets bit one unless the second exit at
+the leaf went to that mate. In that event the pair meeting $T$
+just once still has a free role. Thus both sums can be satisfied.
+
+Now suppose $T$ is a singleton. If it meets both ends of one
+pair, use the triangle adjustment of Section~\ref{cut} at $T$.
+The only remaining graph is $W$, so the total sum suffices.
+Otherwise label the six vertices in $D$ as
+$0,1,\ldots,5$ with matching pairs $01,23,45$, and let $T$ meet
+$0,2,4$. Call these three endpoints selected. If the other contact
+of a selected $x$ is neither a cut vertex nor a leaf, change $x$
+as before, choosing roles zero at the other two selected endpoints.
+This gives the singleton degree one. The same works if the other
+contact is a leaf meeting two selected endpoints or meeting $x$
+and its mate. In the latter case put the zero exit bit of the mate
+on this leaf. The remaining
+graph is connected and the total parity is correct.
+
+Otherwise at least two selected endpoints go to leaves in $W$,
+and none of those leaves meets two of them. The remaining finite
+test in \texttt{nine.json} is as follows. The multiset of endpoints
+at $W$ is
+\[
+                      0,1,1,2,3,3,4,5,5.
+\]
+Group some slots into leaf pairs $P$ from different matching pairs,
+with the restrictions just stated, leaving the other slots
+single. Sort within and among pairs and ignore identical copies
+of an endpoint. This gives 74 lists. If a selected endpoint is
+single, its contact must be the only cut vertex among the single
+slots by Lemma~\ref{cuts}. Mark that endpoint. Otherwise mark
+each possible distinct single endpoint in turn. This gives 84
+marked lists, covering any possible cut vertex, including the
+case of none.
+
+For each list the certificate gives the three matching bits,
+the three singleton bits in order $0,2,4$, the leaf exit bits in
+pair order and the single bits in endpoint order, together with
+a target parity $r$ on $R_W$. Check comparisons on the matching
+and at the singleton. Give each leaf's remaining edge the unique
+bit making its degree have parity $r$, and check both comparisons
+to $D$. Delete the leaves. The external bits at the remainder
+are their remaining bits and the single bits. Their sum must be
+\[
+                      |P|r+(1-r) \pmod2
+\]
+because $|R_W|$ is even and $|L_W|$ odd. Prescribe parity $1-r$
+on $L$. Apply \eqref{pin} at single slots when needed, requiring
+at most one fixed vertex, away from the marked endpoint. If
+the marked label occurs twice, neither slot with that label may
+be fixed. This covers either location of a possible cut vertex.
+Leaves already compare correctly with $L$. The remainder stays connected
+since only leaves and possibly one non-cut vertex in $R$ have been
+removed. The program \texttt{verify\_cases.py} confirms all 84 tests.
+
+\section{A rank criterion for a connected remainder}\label{coord}
+Suppose now that $C$ is connected, of type $(12)$. If $k$ is
+even, use Lemma~\ref{roles}. For odd $k$, any triangle suffices
+by the triangle adjustment. Its $R$-vertex is a leaf, so after
+removing it the remainder is connected. Hence we need consider
+only the triangle-free case with odd $k$.
+
+For every vertex $v$ let $N_R(v)=N(v)\cap R$.
+We try to make all three bits at $v\in R$ equal to $z_v\in\FF$.
+Every vertex of $A$ must then be mixed, since it has a neighbor
+in $R$ on which the incident bits agree. Here mixed means that
+both bits occur. For $a\in L$ this requires the three
+bits on $N_R(a)$ to be nonconstant. For $e=xy\in M$ put
+\[
+ X_e=\sum_{i\in N_R(x)\cup N_R(y)} {\bf e}_i\in\FF^R,
+\]
+where $\mathbf e_i$ is a unit vector. The four indices are distinct.
+The exact condition at $e$ is
+\begin{equation}\label{xor}
+                         X_e\cdot z=1 .
+\end{equation}
+Indeed, the residual sums at $x,y$ excluding $e$ have to differ.
+They cannot be zero and two, since no choice of the common bit
+would make both ends mixed. Thus one sum is one and the other
+is zero or two. Conversely these are precisely the possibilities
+with odd total. Give $e$ bit one if the even sum is zero, and zero
+otherwise. Together with the nonconstant conditions this enforces \eqref{goal} everywhere.
+
+For a nonempty $I\subseteq L$ put $U=N(I)\subseteq R$ and let
+$B_1,\ldots,B_c$ be the components of $G[I\cup U]$. Denote by
+$V_I$ the span of the vectors $\mathbf e_u+\mathbf e_v$ with $u,v$
+distinct neighbors of a common $a\in I$. In each $B_j$ these
+vectors span exactly the even-weight space on $R\cap B_j$,
+as can be seen by summing along paths. Hence
+\begin{align}
+ \dim V_I&=|U|-c,\label{span}\\
+ d_I&:=\dim V_I-|I|
+   =\sum_{j=1}^c \bigl(|\delta(B_j)|/3-1\bigr).\label{slack}
+\end{align}
+Here $\delta(B)$ denotes the edges with just one end in $B$.
+All edges leaving $B_j$ leave at $R$-vertices, which proves the
+second equality by degree counting. Membership in $V_I$ requires
+zero coordinates outside $U$ and even weight in each $R\cap B_j$.
+
+\begin{lemma}\label{rado}
+Write $X=\langle X_e:e\in M\rangle$. If \eqref{xor} is consistent and
+\begin{equation}\label{rado-test}
+                  \dim(X\cap V_I)\le d_I
+                  \qquad(\varnothing\ne I\subseteq L),
+\end{equation}
+then $G$ has a labeling satisfying \eqref{goal}.
+\end{lemma}
+\begin{proof}
+To meet the nonconstant condition at $a$ it suffices to choose
+one of the three pairs of its neighbors and demand that their bits
+differ. In $\FF^R/X$, the union of the available vectors for any
+$I$ has rank $\dim V_I-\dim(X\cap V_I)\ge |I|$. Rado's independent
+transversal theorem~\cite{Rado} gives an independent choice, one
+vector for each $a$. Adjoining these equations with right side one
+to \eqref{xor} preserves consistency. The construction above finishes.
+
+For completeness the vector form of the selection argument follows
+by induction. If a proper nonempty subfamily is tight, select within
+it and pass to the quotient by its span for the remaining sets.
+The dimension inequalities survive by applying the original ones
+to their union with the tight subfamily. Otherwise choose a nonzero
+vector in the first set and quotient by its span. All proper nonempty
+subfamilies had slack at least one, so induction applies again.
+The one-set case is immediate.
+\end{proof}
+
+\hd{Inconsistent matching equations.}
+If \eqref{xor} is inconsistent, an odd number of rows sum to
+zero. Each row has weight four so all three sum to zero. Thus
+every $R$-vertex has zero or two exits. There are exactly six
+leaves. Deleting them gives a nonempty connected graph
+containing $L$. We can label $D$, the leaves and their links so
+that each leaf has odd degree, with either desired parity for
+the sum on the links.
+
+For this last finite claim, take nondecreasing lists of six
+unordered pairs from the six endpoints of $M$, with repetition.
+Use only pairs from different matching edges and use each endpoint
+exactly twice. This gives 40 lists. For each list \texttt{open.json}
+contains two binary words on the matching, the twelve exits in
+list order and the six leaf links in leaf order. The program
+\texttt{verify\_cases.py} checks every comparison on the fifteen
+internal edges, all six odd targets and both link parities. Choose
+the link sum to match the remaining number of $R$-vertices
+modulo two. Complete with $R$ odd and $L$ even. This works even
+when several links reach the same $L$-vertex.
+
+\section{A six-edge piece containing a full pair}\label{middle}
+In this section $G$ is still triangle-free, $C$ is connected and
+$k$ is odd. A two-edge cut can separate an entire matching pair and its
+four contacts from the other two pairs. The next lemma controls
+the bits needed across this cut.
+
+\begin{lemma}\label{sixfull}
+Suppose $B\subset C$ is connected, with six boundary edges all
+leaving at $R$. Four are all the exits of one pair $xy\in M$.
+The other two, called links, go to $C-B$. There is an ordinary
+valid labeling.
+\end{lemma}
+\begin{proof}
+The four contacts in $B$ of $x,y$ are distinct by triangle-freeness.
+The two link vertices in $B$ are distinct, for if they coincided
+then deleting their common vertex from $B$ and adjoining $x,y$
+would leave just one edge to the rest of $G$. A link vertex may
+also be one of the four contacts. Such a coincidence gives a
+leaf in $B$. All the local statements for six exits in
+Sections~\ref{cut} and~\ref{balanced} apply to $B$, since they
+count boundary incidences and use the boundary lower bound for
+subsets of $C$. In particular deleting any one single-slot
+vertex preserves connectivity.
+
+\hd{Control at the two links.}
+Inside $B$ prescribe odd on $R$ and even on $L$. With the usual
+roles on $x,y$ we can prescribe link bits of sum $|R_B|\bmod2$.
+We show that the other sum can also be achieved, using a change
+at one endpoint of $xy$. In either construction, the degree
+inside $G$ of a link vertex in $B$ will be odd.
+
+If there is just one coincidence or there is one at each of $x,y$,
+choose for the change an endpoint $x$ with exactly one such
+contact. Set the link there to zero, the other link to the needed
+bit. Give $x$ degree three and $y$ degree two as in
+Section~\ref{cut}. Set all remaining bits at the two contacts of
+$x$ to zero, giving them degree one. Deleting these contacts
+leaves $B$ connected since they consist of a leaf and a
+single-slot vertex in $R$ and the leaf attaches to $L$.
+If there is no coincidence choose for the change one of $x,y$
+whose two contacts are not a bad pair, by Lemma~\ref{bad}.
+Here neither link is prescribed in advance. In both cases the
+sum is sufficient, since the four exit bits at $x,y$ now have
+odd sum.
+
+The only remaining possibility is that both link vertices meet
+the same endpoint, say $y$. Change $x$. After deleting its two
+single-slot contacts, if $B$ disconnects, each side has one link
+to each deleted vertex by the single-deletion property. The old
+boundary incidences left in $B$ number four, all at $R$. Each
+part must have two of them, by the degree count with the two
+links from $L$ to the deleted contacts. Thus each part has one
+of the leaves at $y$. The two exit bits at $y$ are zero and one.
+Choosing their order makes both component sums hold. All cases
+give either desired link sum.
+
+If $C-B$ is connected, use the second construction (the change)
+with the link sum that makes $B$ feasible. Give the other two
+matching pairs ordinary roles. The total target sum is correct
+since $k$ is odd and only the degree parity at the changed
+endpoint has changed. Complete $C-B$ with $R$ odd and $L$ even.
+
+\hd{Two outer parts.}
+Otherwise $C-B$ has two components, each with one link to $B$.
+The number of old exits in each is one modulo three, since the
+link meets the component at $L$. It is at least two since
+the component has boundary at least three. There are eight old
+exits, so each part has four. Their $R$-vertices with one exit
+are not cut vertices of the part. Indeed, deleting one would
+leave total boundary six, giving two boundary-three pieces if
+disconnected. Each would have a link at $L$ to the deleted
+vertex and hence all its incidences at $L$, impossible since
+three old $R$-exits survive. As the only vertex incident with
+the link to $B$ is in $L$, deleting such a vertex of $R$ also
+does not separate $C$.
+
+Consider the four endpoints of the other two matching pairs.
+If one endpoint $z$ meets a leaf and a single-slot vertex, change
+$z$ as in Section~\ref{cut} and give the other contact of the
+leaf role zero. Deleting those two vertices preserves connectivity
+in $C$, and the total sum works. The same argument applies if
+$z$ meets two leaves whose other contacts are the same endpoint.
+Otherwise, if a leaf exists, both its outside contacts meet two
+leaves each and the other ends at those leaves must be different.
+Indeed the other ends are necessarily on the opposite one of
+the two matching pairs. This forces all four possible pairs of
+ends between the two matching edges to occur once each as leaves.
+
+If there are no leaves, each outer part has four $R$-terminals
+and one $L$-terminal. There is at most one pair of $R$-terminals
+in either part whose deletion disconnects it. For clarity, each
+such deletion has total boundary seven and separates a
+boundary-three piece containing the old $L$-terminal and no
+old $R$-terminal. Each piece has a link to both removed vertices
+by the preceding single-deletion argument. The nesting proof for
+$f=1$ in Lemma~\ref{bad} applies with the link to $B$ in place
+of the leaf edge. This proof only needs the single-deletion
+property for the two $R$-vertices. Among the four endpoints
+therefore at most two cannot be changed because of a bad pair.
+Contacts in different outer parts can always be deleted together.
+Choose any remaining endpoint and change it. The connected
+remainder is completed as before.
+
+\hd{Four leaves.}
+It remains to treat the four leaf pairs just identified. Each
+outer part has two leaves. Removing them leaves a connected
+piece with three boundary edges at $L$, so the three-edge test
+applies. Choose link bits at $B$ of opposite values. The earlier
+construction allows this, and the degrees at the two ends in
+$B$ are odd. Thus, in fixed left and right order, the two link
+bits followed by their two degrees in $B$ give one of
+\[
+          (0,1,1,1),\ (0,1,1,3),\ (1,0,1,1),\ (1,0,3,1).
+\]
+Relabel the two outer matching pairs $01,23$. Order the two
+leaves on the left and then those on the right. Up to exchanging
+pairs, their ends and the leaves on each side, the lists of
+contacts are
+\[
+                   (02,13,03,12)\quad\text{or}\quad(02,03,12,13).
+\]
+For each list, each of the $3^2$ parameters (including the
+singleton symbol) of the two three-edge pieces, and each of the
+four link records, the file \texttt{outside.json} gives a
+fourteen-bit word. The file orders the two lists as displayed,
+then the left and right parameters in the order $0,1,2$, then
+the four link records as displayed, varying fastest. Each word lists the two matching bits, then for each
+leaf its two contacts and its remaining edge. The verifier checks
+both matching comparisons, both comparisons at each leaf to the
+matching, and the three-edge test for each remaining piece using
+the two leaf links and the link from $B$. All $72$ records pass.
+This finishes the proof.
+\end{proof}
+
+\section{Finishing the connected case}\label{deficient}
+Continue with $C$ connected, $k$ odd and no triangle.
+Suppose \eqref{xor} is consistent but Lemma~\ref{rado} does not
+apply, and take $I$ violating \eqref{rado-test}. Use $B_j,V_I,d_I$
+as in Section~\ref{coord}. Call a piece $B_j$ active if a vector
+in $X\cap V_I$ is nonzero on it. A piece of boundary three has
+at most two exits to $D$, since $C$ is connected and has twelve
+exits. If active it has exactly two, by the even-weight condition.
+They are at distinct vertices and reach distinct endpoints in $D$.
+Its one edge back into $C-B_j$ reaches $L$ there. Recall that a
+piece contains at least one vertex of $L$ with all its neighbors.
+
+Suppose first there is no active piece of boundary three.
+Since $d_I<\dim(X\cap V_I)\le3$ and $d_I\ge0$, there are
+three alternatives.
+For $d_I=0$ no piece could be active. For $d_I=1$ there is one
+boundary-six piece and the vectors of $X\cap V_I$ are supported
+on it. The three-row matrix restricted to its exterior has rank
+at most one since at least two independent row combinations
+vanish there. At least seven exits are outside. Indeed the
+piece must have an edge into the rest of $C$, since it cannot
+contain all twelve exits. All nonzero columns outside are identical.
+They have weight at most two since $C$ has no singleton, and
+weight counts exits by triangle-freeness. A single row accounts for at most four exits. The common
+nonzero column must therefore have weight two. There are at
+least four such columns, and at most four by the same row bound.
+Thus the two rows in their support have all eight exits outside.
+The third matching pair has all four exits inside the piece. Lemma~\ref{sixfull} applies.
+For $d_I=2$ all three rows lie in $V_I$. A boundary-nine piece
+cannot contain all twelve exits. Two boundary-six pieces would
+use all their boundary edges as exits and disconnect $C$.
+
+We are left with an active boundary-three piece $B_0$. Take either of the
+two endpoints $x\in D$ it meets, and let $a$ be the other
+$R$-neighbor of $x$, outside $B_0$. If $a$ is not a cut vertex of
+$C$, change $x$ as in Section~\ref{cut}. If $a$ is a leaf its second
+contact is on a different matching pair by triangle-freeness.
+Choose the corresponding role to give this exit bit zero. The
+other neighbor of $x$ is a one-exit vertex of $B_0$. After
+deleting it and $a$, connectivity holds because $B_0$ stays
+connected, its link to the rest survives (the outside end is in
+$L$), and $a$ did not separate the rest. The global sum suffices.
+
+Consequently we may assume that, for every active boundary-three
+piece, both other contacts are cut vertices. By Lemma~\ref{cuts}
+there are just two, $a,b$, each with a single exit. There can be
+only one active boundary-three piece, since each cut vertex
+determines its unique endpoint of $D$ and hence the other contact
+of that endpoint.
+
+\begin{lemma}\label{mates}
+The two endpoints of $D$ meeting $B_0$ are mates in $M$.
+\end{lemma}
+\begin{proof}
+Suppose they belong to pairs $i,j$ with $i\ne j$. Let $Z$ be the
+subspace of coefficient triples whose row combinations lie in
+$V_I$. Every coefficient triple in $Z$ satisfies $z_i=z_j$ by
+even weight on $B_0$, and both coefficients are one in some
+triple by activity. Thus the two coordinates $a,b$ are nonzero
+in that combination. In particular some active piece of boundary
+at least six is needed. We have $d_I\ge1$, whereas
+$d_I<\dim(X\cap V_I)\le\dim Z\le2$. So $d_I=1$ and $Z$ is the
+entire plane $z_i=z_j$. Outside the unique boundary-six piece
+and $B_0$ all combinations in this plane vanish. The unit
+coefficient of the third row belongs to the plane, and that row
+also vanishes on $B_0$. Its four exits are therefore all in the
+boundary-six piece. Since $a,b$ are also there, all six boundary
+edges are exits, contradicting the connectivity of $C$.
+\end{proof}
+
+Write $xy$ for the pair, with other contacts $a,b$, respectively.
+In the chain from Lemma~\ref{cuts}, if $B_0$ lies in the middle,
+take the entire middle together with $a,b$. This connected set
+has six boundary edges at $R$, consisting of the four exits to
+$x,y$ and the two links to the outer parts. Lemma~\ref{sixfull}
+applies. Otherwise relabel so $B_0$ is on the outer side of $a$. Change $x$ as above.
+Deleting the two neighbors of $x$ leaves two connected parts
+because deleting the contact in $B_0$ preserves that piece and
+its link. Exactly one exit of $y$ goes to each part, one to
+$B_0$ and one to $b$. Interchanging their bits satisfies the
+sum in either specified part and hence in both. This completes
+the connected case.
+
+\section{The last switch}\label{last}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Reduce as in Lemma~\ref{core}. If the reduced graph has no
+acceptable assignment, the connected case and the nine-exit
+case have been excluded by Sections~\ref{nine}--\ref{deficient}.
+Thus every maximum cut has the exceptional form of
+Lemma~\ref{cover}. By that lemma the two singleton neighborhoods
+are disjoint and each meets all three matching pairs. Since each
+neighborhood has size three, it contains exactly one endpoint of
+each pair. The graph is triangle-free. Indeed, neither singleton
+meets both ends of a pair and the six-exit component has no leaf.
+Also $k$ is even, since the two singletons add two to $|R_W|$.
+
+The two singletons are centers $s_0,s_1$ of disjoint stars with
+leaf sets $T_0,T_1$ of size three, and the three uncut edges form
+a perfect matching between $T_0$ and $T_1$. Switch sides on the
+four vertices of the second star. The three old uncut edges are
+cut and the three other outward edges from $T_1$ become uncut.
+This again gives a maximum cut. The three new endpoints $T_2$
+outside the switched star are distinct since the uncut edges in
+a maximum cut form a matching. The vertex $s_1$ is still a singleton
+after deleting $T_1\cup T_2$. Apply Lemma~\ref{cover} to this new
+maximum cut. The other singleton $s_2$ must have neighborhood
+$T_2$, the complement of $T_1$ among the six new endpoints.
+The same argument applies after every switch below.
+
+Iterate, switching the last star. More precisely, suppose we have
+pairwise disjoint stars with centers $s_0,\ldots,s_j$ and leaf sets
+$T_0,\ldots,T_j$, consecutive leaf sets joined by perfect matchings,
+and the last matching uncut. All centers and internal leaf sets
+are saturated. After switching star $j$, the next three vertices
+are reached on the unused edges from $T_j$. They cannot belong
+to $T_j$ itself, since that would give a triangle. The only old
+vertices they could meet are in $T_0$.
+
+If a vertex of $T_0$ is reached, its neighbors are $s_0$, a vertex
+of $T_1$ and its newly reached partner in $T_j$. The new singleton
+cannot be that partner, which is an endpoint of an uncut edge.
+It also cannot be the neighbor in $T_1$, whose neighborhood contains
+$s_1$, outside the new triple. Thus it must be $s_0$ and the entire
+new triple is $T_0$. All degrees in the chain are then filled, so
+by connectivity it is the whole graph. Otherwise all three new
+vertices are outside the chain. Their common neighbor cannot be
+an old vertex since no old vertex has three neighbors outside the
+chain. The chain extends by a disjoint star.
+
+Finiteness forces closure, giving $n=4(j+1)$, contrary to
+$n=2k+2\equiv2\pmod4$. This contradiction proves that an acceptable assignment exists.
+Restore the suppressed pieces using Lemma~\ref{core}.
+\end{proof}
+
+\section{The lower bound and disconnected graphs}\label{disjoint}
+\hd{Why three is the first possible index.}
+We recall the lower bound of~\cite{KMNS}. Let $A,R$ be the sides
+of a maximum cut of a bridgeless cubic graph, and let $m_A,m_R$
+count the uncut edges on each side. Then
+$3(|A|-|R|)=2(m_A-m_R)$. Index one is impossible. Index zero
+gives a Tait coloring by K\H onig's theorem. At index two there
+is one uncut edge on each side, say $aa'$ and $rr'$, and the
+sides have equal size.
+
+Delete the endpoints of these two edges. If the remaining bipartite
+graph has no perfect matching, Hall's theorem gives a set
+$S\subseteq A\setminus\{a,a'\}$ with too few remaining neighbors.
+Write $N$ for the neighbors of $S$ in the original graph and
+$q=|N\cap\{r,r'\}|$. Then
+\[
+          |N|-q<|S|,\qquad 3|S|\le 3|N|-q .
+\]
+The only possibility is $q=2$ and $|N|=|S|+1$. But then
+$|\delta(S\cup N)|=3(|N|-|S|)-2=1$, a contradiction. A perfect
+matching of the remaining graph together with $aa',rr'$ gives a
+perfect matching whose complement consists of even cycles. Alternating
+the other two colors on them gives a Tait coloring.
+
+\hd{Disconnected inputs.}
+Suppose a finite simple bridgeless cubic graph without triangles
+has bipartite index three and has no Tait coloring. The index
+is additive over components. At least one component has no Tait
+coloring and thus has index at least three~\cite{KMNS}. Consequently
+exactly one component has index three, covered by Theorem~\ref{main},
+and every other component is bipartite.
+
+Here are details for the latter components. Suppress bipartite
+sides as in Lemma~\ref{core}, keeping the marks. The reductions
+preserve bipartiteness by the index calculation. If three parallel
+edges occur they form the whole reduced component and at least one
+is marked, since we started with a simple graph. Put incidence
+bits $0,1$ on that mark and zero on both other edges. The degrees
+are $0,1$ and \eqref{unequal} applies.
+
+Otherwise we reach a simple 3-edge-connected cubic bipartite
+graph $H$ with classes $R,L$ of size $m$. For even $m$ prescribe
+odd degrees on $R$ and even on $L$. For odd $m$ pick $w\in R$
+and change its target to even, making its degree zero and its
+three neighbors' degrees two. Complete on $H-N_H[w]$. If this
+graph splits, each of the two parts receives three ones.
+Completion works when each part has an odd number of $R$-vertices.
+Otherwise both counts are even, so both parts are nonsingletons.
+Choose a neighbor $t$ of $w$ and use its neighbor in one part as
+the new center. The same six-boundary argument as in the last
+paragraph of Lemma~\ref{transfer} shows that deleting this new
+closed neighborhood leaves a connected graph. This gives the
+required ordinary labeling. Restore all suppressed pieces and
+combine the component colorings.
+
+\clearpage
+\section{Example with two nonbipartite sides}\label{example}
+Figure~\ref{fig:example} illustrates the four-leaf case of Lemma~\ref{sixfull}.
+Delete the outer edge $0$--$1$ of the Petersen graph and the
+edge $10$--$11$ of a pentagonal prism, and join $0$ to $10$ and
+$1$ to $11$. Both sides retain an inner five-cycle, so neither
+side is suppressed in Lemma~\ref{core}.
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1mm}
+\definecolor{edgeone}{RGB}{12,89,149}
+\definecolor{edgezero}{RGB}{93,101,110}
+\begin{picture}(148,59)
+\color{edgezero}\linethickness{0.55pt}
+\qbezier(56,44)(74,44)(92,44)
+\qbezier(56,14)(51,17.5)(46,21)
+\qbezier(46,21)(34,25)(22,29)
+\qbezier(31,16)(31,29)(31,42)
+\qbezier(9,29)(15.5,29)(22,29)
+\qbezier(31,42)(38.5,31.5)(46,21)
+\qbezier(92,44)(97,40.5)(102,37)
+\qbezier(102,37)(102,29)(102,21)
+\qbezier(121,4)(130,16.5)(139,29)
+\qbezier(139,29)(130,41.5)(121,54)
+\qbezier(126,29)(121.5,35.5)(117,42)
+\qbezier(117,42)(109.5,39.5)(102,37)
+\color{edgeone}\linethickness{1.7pt}
+\qbezier(56,14)(74,14)(92,14)
+\qbezier(56,44)(51,40.5)(46,37)
+\qbezier(46,37)(38.5,26.5)(31,16)
+\qbezier(56,14)(41.5,9)(27,4)
+\qbezier(27,4)(18,16.5)(9,29)
+\qbezier(27,4)(29,10)(31,16)
+\qbezier(9,29)(18,41.5)(27,54)
+\qbezier(22,29)(34,33)(46,37)
+\qbezier(27,54)(41.5,49)(56,44)
+\qbezier(27,54)(29,48)(31,42)
+\qbezier(92,14)(106.5,9)(121,4)
+\qbezier(92,14)(97,17.5)(102,21)
+\qbezier(102,21)(109.5,18.5)(117,16)
+\qbezier(121,4)(119,10)(117,16)
+\qbezier(117,16)(121.5,22.5)(126,29)
+\qbezier(139,29)(132.5,29)(126,29)
+\qbezier(121,54)(106.5,49)(92,44)
+\qbezier(121,54)(119,48)(117,42)
+\put(56,44){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(56,44){\makebox(0,0){\color{black}\bfseries\small 0}}
+\put(56,14){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(56,14){\makebox(0,0){\color{black}\bfseries\small 1}}
+\put(27,4){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(27,4){\makebox(0,0){\color{black}\bfseries\small 2}}
+\put(9,29){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(9,29){\makebox(0,0){\color{black}\bfseries\small 3}}
+\put(27,54){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(27,54){\makebox(0,0){\color{black}\bfseries\small 4}}
+\put(46,37){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(46,37){\makebox(0,0){\color{black}\bfseries\small 5}}
+\put(46,21){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(46,21){\makebox(0,0){\color{black}\bfseries\small 6}}
+\put(31,16){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(31,16){\makebox(0,0){\color{black}\bfseries\small 7}}
+\put(22,29){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(22,29){\makebox(0,0){\color{black}\bfseries\small 8}}
+\put(31,42){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(31,42){\makebox(0,0){\color{black}\bfseries\small 9}}
+\put(92,44){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(92,44){\makebox(0,0){\color{black}\bfseries\small 10}}
+\put(92,14){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(92,14){\makebox(0,0){\color{black}\bfseries\small 11}}
+\put(121,4){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(121,4){\makebox(0,0){\color{black}\bfseries\small 12}}
+\put(139,29){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(139,29){\makebox(0,0){\color{black}\bfseries\small 13}}
+\put(121,54){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(121,54){\makebox(0,0){\color{black}\bfseries\small 14}}
+\put(102,37){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(102,37){\makebox(0,0){\color{black}\bfseries\small 15}}
+\put(102,21){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(102,21){\makebox(0,0){\color{black}\bfseries\small 16}}
+\put(117,16){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(117,16){\makebox(0,0){\color{black}\bfseries\small 17}}
+\put(126,29){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(126,29){\makebox(0,0){\color{black}\bfseries\small 18}}
+\put(117,42){\makebox(0,0){\color{white}\rule{5mm}{4mm}}}
+\put(117,42){\makebox(0,0){\color{black}\bfseries\small 19}}
+\put(74,47){\makebox(0,0){\color{edgezero}\small bit 0}}
+\put(74,11){\makebox(0,0){\color{edgeone}\small bit 1}}
+\end{picture}
+\endgroup
+
+\caption{The Petersen graph joined to a pentagonal prism along
+the two long horizontal edges. Thin gray edges have bit zero and
+thick blue edges have bit one. Only numbered points are vertices.}
+\label{fig:example}
+\end{figure}
+
+A Tait coloring would give the two edges of the cut the same
+color, since each color class would be a perfect matching and
+either side has even order. Restoring the deleted edge would
+then Tait-color the Petersen graph. A maximum cut has one side
+and uncut edges given by
+\[
+ A=\{0,1,3,7,8,9,12,14,15,16,18\},\qquad
+ M=\{\{3,8\},\{7,9\},\{15,16\}\}.
+\]
+The graph has $k=9$. The piece $B$ is the set
+$\{10,11,12,13,14,17,18,19\}$. Its four exits meet $15,16$.
+The two components of $C-B$ are the paths $4$--$0$--$5$ and
+$2$--$1$--$6$. Removing the four leaves gives two singletons.
+Identify $3,8,9,7$ with $0,1,2,3$, respectively, in the notation
+of the lemma. The leaf order $4,5,2,6$ gives $02,13,03,12$.
+
+Give $15,16$ roles zero and one. The two links take bits
+$0,1$, and the completion shown gives $d(10)=1$, $d(11)=3$.
+With the two singleton parameters the word of index $33$
+(starting at zero) in \texttt{outside.json} is
+\texttt{00111111111000}. The resulting degree sequence in
+vertex order $0$ through $19$ is
+\[
+           (2,2,3,2,3,3,0,2,1,1,\ 1,3,2,1,2,0,2,3,2,1).
+\]
+The supplementary script \texttt{example.py} checks the hypotheses,
+including the exact index, uniqueness of the two-edge cut and
+absence of a Tait coloring. It then reconstructs this labeling and
+checks \eqref{goal} on every edge. The example is independent
+of the general proof.
+
+\section{Verification and scope}\label{files}
+The supplementary archive contains the main cover of
+Table~\ref{rect}, the $84+80+72=236$ additional witnesses and
+the source of the verifiers. To check every file in
+Table~\ref{certificates}, use Python 3.10 or later with
+assertions enabled. Run \mbox{\texttt{python -B verify\_cases.py}}
+in the extracted directory. This program does not import the search
+code and needs only the Python standard library.
+
+\newpage
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+File(s) & Cases to cover & Location\\
+\midrule
+\texttt{cases2.json} to \texttt{cases4.json} & $3\,552\,572$ profile tuples & Section~\ref{finite}\\
+\texttt{nine.json} & $84$ marked lists & Section~\ref{nine}\\
+\texttt{open.json} & $40$ lists, two parities each & Section~\ref{coord}\\
+\texttt{outside.json} & $2\cdot 3^2\cdot4=72$ link cases & Section~\ref{middle}\\
+\bottomrule
+\end{tabular}
+\caption{Certificate files and the finite assertions they support.}\label{certificates}
+\end{table}
+
+\hd{Cross-checks.}
+The second checker, \texttt{audit\_table.py}, reconstructs the
+main profile sets by allocating the two contacts of each endpoint to
+components and recursively generating partial matchings of the
+slots. Both checkers reject repeated keys, missing or duplicate
+profiles and malformed words. For each profile the second checker
+computes the set of applicable product indices. A tuple
+belongs to the union of products exactly when the intersection
+of its sets is nonempty. On residual tuples it tests all
+bipartitions of the contracted graphs for small cuts and derives
+the Tait obstruction from component color words. A third implementation, \texttt{review\_tait.py}, uses a graph of
+color inequalities to test Tait compatibility. The supplementary
+tables are also checked separately by \texttt{review\_small.py}.
+
+Run \mbox{\texttt{python -B run\_checks.py}} for the combined checks,
+including tests that deliberately corrupt the input in memory.
+The option \texttt{--rebuild} also regenerates the six files in
+a temporary directory and compares them byte for byte. The
+archive documents additional tests on explicit graphs. Those
+tests play no role in the proof. The reduction to the finite
+assertions, in particular Lemmas~\ref{core}, \ref{missing}
+and~\ref{sixfull}, depends on the mathematical arguments above.
+
+\hd{Further cases.}
+For larger bipartite index the uncut matching can have edges on
+both sides. The twelve-exit enumeration and rank estimates used
+here do not cover that situation. Theorem~\ref{main} leaves that
+range of Conjecture~2 of~\cite{BL} unresolved.
+
+\hd{Use of generative AI.}
+OpenAI Codex developed the proof arguments, prepared the text,
+and wrote and ran the verification programs. Separate sessions
+of the same model were used to check the arguments and code.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{3pt}
+\bibitem{BL} F.~Botler and W.~Lomenha. Locally irregular coloring of
+some cubic graphs. Preprint (2026). \ax{2612.37965}.
+\bibitem{KMNS} J.~Karab\'a\v{s}, E.~M\'a\v{c}ajov\'a, R.~Nedela and
+M.~\v{S}koviera. Berge's conjecture for cubic graphs with small
+colouring defect. \emph{J. Graph Theory} \textbf{109} (2025),
+387--396. \pubdoi{10.1002/jgt.23231}. Preprint \ax{2210.13234v3}.
+\bibitem{LMRSSS} B.~Lu\v{z}ar, M.~Macekov\'a, S.~Rindo\v{s}ov\'a,
+R.~Sot\'ak, K.~Srokov\'a and K.~\v{S}torgel. Locally irregular
+edge-coloring of subcubic graphs. \emph{Discrete Appl. Math.}
+\textbf{339} (2023), 136--148. \pubdoi{10.1016/j.dam.2023.06.020}.
+Preprint \ax{2210.04649}.
+\bibitem{MS} P.~Madarasi and M.~Simon. Complexity, approximation,
+and extension of proper $\{a,b\}$-edge-weightings.
+Preprint (2026). \ax{2609.31205v2}.
+\bibitem{Rado} R.~Rado. A theorem on independence relations.
+\emph{Quart. J. Math. Oxford Ser.} \textbf{13} (1942), 83--89.
+\pubdoi{10.1093/qmath/os-13.1.83}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+K33 432
+cube 576
+Heawood 1008
+double cube extension 1296
+mixed star 1152
+edge records 24 total expansions 4464
+{'equal odd split': 234, 'equal K33': 36, 'unequal odd': 684, 'unequal odd, pin': 456, 'equal even': 1008, 'unequal even, center t': 504, 'unequal even, center w': 138, 'equal odd connected': 1302, 'equal odd split, new center': 24, 'unequal even, center t split': 72, 'unequal even, center w alternate': 6}
+parallel pair verified for all records

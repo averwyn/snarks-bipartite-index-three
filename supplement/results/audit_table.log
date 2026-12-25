@@ -1,0 +1,4 @@
+audit 2 (6, 3463805, 3557, 4177, 270, 0) {'Tait': 2693, 'structural': 1484, 'diamond': 270}
+audit 3 (13, 88038, 2287, 1278, 0, 15) {'Tait': 1194, 'structural': 84, 'switch': 15}
+audit 4 (9, 729, 391, 35, 0, 0) {'structural': 1, 'Tait': 34}
+Audit passed. Residual tuples by reason {'Tait': 3921, 'structural': 1569, 'diamond': 270, 'switch': 15}

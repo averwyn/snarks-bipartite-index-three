@@ -1,0 +1,4 @@
+n 10 m 15 two-edge cuts 0 b=3, no Tait coloring, uncut [(4, 9), (5, 8), (6, 7)]
+n 30 m 45 two-edge cuts 0 b=3, no Tait coloring, uncut [(4, 9), (5, 8), (6, 7)]
+n 30 m 45 two-edge cuts 1 b=3, no Tait coloring, uncut [(4, 9), (5, 8), (6, 7)]
+Pentagonal prism: no valid labeling among 32768 assignments

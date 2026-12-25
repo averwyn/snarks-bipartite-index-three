@@ -1,0 +1,8 @@
+m 3 {'3ec': 1, 'split': 6, 'split_singleton': 6, 'records': 216, 'edges': 9} 0.0
+m 4 {'3ec': 1, 'records': 288, 'edges': 12} 0.01
+m 5 {'3ec': 2, 'records': 720, 'edges': 30, 'split': 4, 'split_singleton': 4, 'alternate': 12} 0.02
+m 6 {'3ec': 5, 'records': 2160, 'edges': 90, 'split': 4, 'split_singleton': 4, 'alternate': 12, 'disconnected': 1, 'edgecut2': 1} 0.26
+m 7 {'disconnected': 1, 'edgecut2': 2, '3ec': 13, 'records': 6552, 'edges': 273, 'split': 18, 'split_singleton': 16, 'alternate': 60} 5.07
+all m=3..7 {'3ec': 22, 'split': 32, 'split_singleton': 30, 'records': 9936, 'edges': 414, 'alternate': 84, 'disconnected': 2, 'edgecut2': 3}
+additional center test 8 {'3ec': 1, 'split': 3, 'alternate': 12, 'split_singleton': 2}
+additional center test 9 {'3ec': 1, 'split': 1, 'alternate': 6}

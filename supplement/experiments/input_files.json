@@ -1,0 +1,65 @@
+[
+  {
+    "file": "c6.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub06.g6",
+    "download_sha256": "49a7391d96ad84fd13c8b5267ef23c215085ed317e6146e479df2bcdfd672949",
+    "unpacked_sha256": "49a7391d96ad84fd13c8b5267ef23c215085ed317e6146e479df2bcdfd672949",
+    "lines": 2
+  },
+  {
+    "file": "c8.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub08.g6",
+    "download_sha256": "6946d13a0aec85386d47d087ad2a9f2561b05d8580f0ec937414f8d31359d34f",
+    "unpacked_sha256": "6946d13a0aec85386d47d087ad2a9f2561b05d8580f0ec937414f8d31359d34f",
+    "lines": 5
+  },
+  {
+    "file": "c10.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub10.g6",
+    "download_sha256": "0c3182bcbbfdc38fc7b84f3a1ac510834c3064524db00afeac212a3292f17c7b",
+    "unpacked_sha256": "0c3182bcbbfdc38fc7b84f3a1ac510834c3064524db00afeac212a3292f17c7b",
+    "lines": 19
+  },
+  {
+    "file": "c12.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub12.g6",
+    "download_sha256": "21bab16fbf7db826928315b9ca1d64684c0b1f7014b02fab0c6f2fb2f247104b",
+    "unpacked_sha256": "21bab16fbf7db826928315b9ca1d64684c0b1f7014b02fab0c6f2fb2f247104b",
+    "lines": 85
+  },
+  {
+    "file": "c14.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub14.g6",
+    "download_sha256": "6657f77868567a7e604a2325b5d748e5a04848b4ab75310ffa3ba695d26c66fe",
+    "unpacked_sha256": "6657f77868567a7e604a2325b5d748e5a04848b4ab75310ffa3ba695d26c66fe",
+    "lines": 509
+  },
+  {
+    "file": "c16.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub16.g6",
+    "download_sha256": "26364c59882552ff5d35d41525aa8847ed10affed6eb5d05e94cbd0831644835",
+    "unpacked_sha256": "26364c59882552ff5d35d41525aa8847ed10affed6eb5d05e94cbd0831644835",
+    "lines": 4060
+  },
+  {
+    "file": "c18.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub18.g6",
+    "download_sha256": "93b74c92341be1cb3e0f9b45bac681957738f3523dd810160786d0558fa57307",
+    "unpacked_sha256": "93b74c92341be1cb3e0f9b45bac681957738f3523dd810160786d0558fa57307",
+    "lines": 41301
+  },
+  {
+    "file": "c20.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub20.g6",
+    "download_sha256": "83e8d235435fb3aab83b0315ae39fe16cf0afdb4699bbdcd6fae31541ea8d458",
+    "unpacked_sha256": "83e8d235435fb3aab83b0315ae39fe16cf0afdb4699bbdcd6fae31541ea8d458",
+    "lines": 510489
+  },
+  {
+    "file": "c22.g6",
+    "url": "https://houseofgraphs.org/data/cubics/cub22.g6.gz",
+    "download_sha256": "03d3123440c9118f7aa7ba173e801dec856d9e3c530a8e06333075c765d15c3a",
+    "unpacked_sha256": "96400bf7dc2106d9417dffd9abe224fa7a74bccf0b04047bb573067a4c5a39ef",
+    "lines": 7319447
+  }
+]

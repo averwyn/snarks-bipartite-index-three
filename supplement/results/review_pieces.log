@@ -1,0 +1,8 @@
+L 1 candidates 1 admissible 1
+L 2 candidates 1 admissible 1
+L 3 candidates 4 admissible 4
+L 4 candidates 17 admissible 13
+L 5 candidates 67 admissible 55
+L 6 candidates 338 admissible 278
+L 7 candidates 2002 admissible 1699
+total 2051 {('family', 8, 3): 188, 'three leaves': 54, ('family', 10, 2): 659, ('ordinary', 2, 2): 1, 'common': 110, ('ordinary', 2, 0): 546, ('family', 12, 1): 926, ('ordinary', 1, 1): 154, ('ordinary', 1, 0): 811, ('family', 15, 0): 254, ('ordinary', 0, 1): 47, ('family', 14, 0): 18, ('ordinary', 0, 0): 268, ('ordinary', 2, 1): 52, 'split': 8, ('family', 12, 0): 5, ('family', 13, 0): 1}

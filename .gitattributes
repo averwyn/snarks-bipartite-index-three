@@ -1,0 +1,7 @@
+# Preserve exact bytes for the certificate checksums and the distributed manuscript.
+supplement/** -text
+paper/IndexThree.pdf binary
+paper/IndexThree.tex -text
+README.md text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf

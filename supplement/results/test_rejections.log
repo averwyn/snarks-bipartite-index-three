@@ -1,0 +1,15 @@
+both rejected nonbinary local parity
+both rejected duplicate and missing profile
+both rejected overlong common word
+both rejected truncated common word
+both rejected well-formed word failing the matching
+both rejected out-of-range profile
+both rejected overlong local word
+both rejected boolean in numeric field
+both rejected repeated JSON key
+both rejected missing layout
+both rejected truncated nine.json
+both rejected truncated open.json
+both rejected truncated outside.json
+both rejected object instead of open word pair
+Regression tests passed. 28 expected rejections.

@@ -1,0 +1,3 @@
+open.json: 40 distinct leaf multisets, 80 labels
+nine.json: {'all': 1424, 'remaining': 110} including unmarked and separate slots, collapsed to 74 lists / 84 records
+outside.json: 24 ordered assignments, 6 leaf sets, orbits [2, 4] and all 72 records, explicit test pieces for all three parity types

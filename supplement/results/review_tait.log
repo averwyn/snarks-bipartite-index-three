@@ -1,0 +1,36 @@
+admissible families 267 by missing-pair count {0: 192, 1: 15, 2: 45, 3: 15}
+ordered allocations 2 73
+001124-233455 orbit 12 residual 0 local 105243
+001123-234455 orbit 3 residual 1724 local 162118
+001122-334455 orbit 6 residual 64 local 107551
+012344-012355 orbit 3 residual 1524 local 223514
+012345-012345 orbit 1 residual 1135 local 288872
+023445-011235 orbit 12 residual 0 local 156769
+subtotal 2 {'layouts': 6, 'tuples': 3463805, 'local': 1044067, 'rectangles': 3557, 'residual': 4447, 'structural': 1484, 'Tait': 2693, 'diamond': 270}
+ordered allocations 3 400
+012-012-334455 orbit 12 residual 0 local 17711
+012-013-234455 orbit 6 residual 724 local 21945
+012-014-233455 orbit 12 residual 132 local 21181
+012-023-134455 orbit 12 residual 10 local 22346
+012-024-133455 orbit 48 residual 0 local 20645
+012-034-123455 orbit 48 residual 0 local 27061
+012-045-123345 orbit 24 residual 27 local 28848
+012-245-013345 orbit 6 residual 41 local 35091
+012-345-012345 orbit 6 residual 337 local 39676
+024-024-113355 orbit 8 residual 0 local 17405
+024-025-113345 orbit 12 residual 0 local 18834
+024-035-112345 orbit 12 residual 4 local 31447
+024-135-012345 orbit 4 residual 18 local 34711
+subtotal 3 {'layouts': 13, 'tuples': 88038, 'local': 336901, 'rectangles': 2287, 'residual': 1293, 'Tait': 1194, 'structural': 84, 'switch': 15}
+ordered allocations 4 1860
+012-012-345-345 orbit 6 residual 1 local 269
+012-013-245-345 orbit 3 residual 25 local 229
+012-014-235-345 orbit 12 residual 8 local 278
+012-024-135-345 orbit 24 residual 0 local 295
+012-034-135-245 orbit 12 residual 0 local 331
+012-034-145-235 orbit 16 residual 1 local 356
+024-024-135-135 orbit 4 residual 0 local 199
+024-025-134-135 orbit 6 residual 0 local 207
+024-035-125-134 orbit 2 residual 0 local 286
+subtotal 4 {'layouts': 9, 'tuples': 729, 'local': 2450, 'rectangles': 391, 'residual': 35, 'structural': 1, 'Tait': 34}
+total {'layouts': 28, 'tuples': 3552572, 'local': 1383418, 'rectangles': 6235, 'residual': 5775, 'structural': 1569, 'Tait': 3921, 'diamond': 270, 'switch': 15} direct 3546797

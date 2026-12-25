@@ -1,0 +1,19 @@
+processed 200 250992
+processed 400 538992
+processed 600 826992
+processed 800 1120032
+processed 1000 1436832
+processed 1200 1753632
+processed 1400 2070432
+processed 1600 2387232
+6 1 432
+8 1 576
+10 2 1440
+12 4 3456
+14 11 11088
+16 31 35712
+18 123 159408
+20 592 852480
+22 1029 1629936
+total 1794 2694528 branches 11
+[('equal K33', 36), ('equal even', 520464), ('equal odd connected', 940044), ('equal odd split', 95202), ('equal odd split, new center', 16062), ('unequal even, center t', 286200), ('unequal even, center t split', 11208), ('unequal even, center w', 72008), ('unequal even, center w alternate', 2344), ('unequal odd', 450576), ('unequal odd, pin', 300384)]
