@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+type: software
+message: "Cite this verification software by version. For mathematical results, also cite the manuscript title and result number."
+title: "Verification software for Locally irregular two-colorings of triangle-free snarks of bipartite index three"
+authors:
+  - name: "averwyn"
+    website: "https://github.com/averwyn"
+version: "1.0.0"
+repository-code: "https://github.com/averwyn/snarks-bipartite-index-three"
+url: "https://github.com/averwyn/snarks-bipartite-index-three/releases/tag/v1.0.0"
+license: MIT
+keywords:
+  - graph theory
+  - locally irregular edge colorings
+  - snarks

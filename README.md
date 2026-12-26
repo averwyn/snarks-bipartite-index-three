@@ -1,5 +1,9 @@
 # Locally irregular two-colorings of triangle-free snarks of bipartite index three
 
+[![Verify research artifacts](https://github.com/averwyn/snarks-bipartite-index-three/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/averwyn/snarks-bipartite-index-three/actions/workflows/verify.yml)
+
+[中文导读](README.zh-CN.md) · [Proof dependencies](docs/proof-map.md) · [Reproduction](REPRODUCTION.md) · [Citation](#citation-and-reuse) · [Changes](CHANGELOG.md)
+
 [Read the paper (PDF)](paper/IndexThree.pdf) · [LaTeX source](paper/IndexThree.tex) · [Verification guide](supplement/README.md) · [Download version 1.0.0](https://github.com/averwyn/snarks-bipartite-index-three/releases/tag/v1.0.0)
 
 **Status** — Working paper, version 1.0.0. The manuscript has not undergone journal peer review.
@@ -30,3 +34,13 @@ The [supplementary guide](supplement/README.md) describes the encoding, the veri
 ## Use of generative AI
 
 OpenAI Codex developed the proof arguments, prepared the manuscript and wrote and ran the verification programs. Separate sessions of the same model were used to check the arguments and code. Section 14 of the paper describes the scope of the computations.
+
+## Citation and reuse
+
+For the verification software, see [CITATION.cff](CITATION.cff). Cite the mathematical result separately, for example,
+
+> *Locally irregular two-colorings of triangle-free snarks of bipartite index three*, Theorem 1, working paper, [version 1.0.0](https://github.com/averwyn/snarks-bipartite-index-three/blob/v1.0.0/paper/IndexThree.pdf).
+
+Original Python and C++ sources in the supplement are covered by the [MIT License](LICENSE-MIT), including identical copies in the release. The paper, independent documentation, data and separate certificates are excluded. See [license scope](LICENSE).
+
+[Report a discrepancy](https://github.com/averwyn/snarks-bipartite-index-three/issues) · [Download v1.0.0](https://github.com/averwyn/snarks-bipartite-index-three/releases/tag/v1.0.0) · [Related snark research](https://github.com/averwyn/snark-coloring-notes)

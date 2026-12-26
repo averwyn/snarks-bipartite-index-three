@@ -1,0 +1,28 @@
+Licensing for snarks-bipartite-index-three
+
+Original verification software
+
+The original Python and C++ source files (.py and .cpp) under supplement/
+are licensed under the MIT License.
+See LICENSE-MIT in this directory for the full terms and copyright
+notice. This grant also covers identical copies of these source files
+in the v1.0.0 release archives. Include LICENSE-MIT when redistributing
+copies or substantial portions of the software.
+
+Manuscripts, documentation and data
+
+All rights reserved where applicable. The MIT grant does not cover
+the manuscripts (PDF or LaTeX), standalone documentation, figures,
+datasets, edge lists, formulas, proof certificates, logs or other
+non-code materials. This distinction applies inside archives as well.
+Third-party material remains subject to its own terms.
+
+You may cite the results and link to the public materials. Nothing in
+this notice restricts rights already available under applicable law,
+GitHub's Terms of Service or the separate terms of third-party materials.
+No exclusive rights are asserted over mathematical facts or ideas.
+
+For permission to reuse material beyond those rights, contact the
+repository maintainer at https://github.com/averwyn/snarks-bipartite-index-three/issues
+with the relevant file names, version and intended use. Please do not post
+private information in a public issue.
